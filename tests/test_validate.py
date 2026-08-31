@@ -20,7 +20,7 @@ inputs:
     validate:
       regex: "^[a-z0-9-]+$"
 """,
-        {"x.txt": "{{ diecutter.slug }}\n"},
+        {"x.txt": "{{ die.slug }}\n"},
     )
     with pytest.raises(ValidationError):
         generate(str(die), output_dir=tmp_path / "out", no_input=True, init_git=False)
@@ -39,7 +39,7 @@ inputs:
       min: 1
       max: 65535
 """,
-        {"port.txt": "{{ diecutter.port }}\n"},
+        {"port.txt": "{{ die.port }}\n"},
     )
     dest = tmp_path / "out"
     generate(str(die), output_dir=dest, no_input=True, init_git=False)

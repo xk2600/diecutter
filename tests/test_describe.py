@@ -19,7 +19,7 @@ templates:
     path: ./nested
     title: Nested
 """,
-        {"{{ 'docs.md' | renderif(diecutter.include_docs) }}": "x\n"},
+        {"{{ 'docs.md' | renderif(die.include_docs) }}": "x\n"},
     )
     write_die(
         parent / "nested",

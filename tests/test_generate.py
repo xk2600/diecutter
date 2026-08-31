@@ -11,11 +11,11 @@ def test_expands_skel_into_output_dir(tmp_path: Path) -> None:
         """
 name: hello
 project_name: demo
-pkg_name: "{{ diecutter.project_name | replace('-', '_') }}"
+pkg_name: "{{ die.project_name | replace('-', '_') }}"
 """,
         {
-            "README.md": "# {{ diecutter.project_name }}\n",
-            "src/{{ diecutter.pkg_name }}/__init__.py": 'NAME = "{{ diecutter.project_name }}"\n',
+            "README.md": "# {{ die.project_name }}\n",
+            "src/{{ die.pkg_name }}/__init__.py": 'NAME = "{{ die.project_name }}"\n',
         },
     )
     dest = tmp_path / "out"
@@ -29,7 +29,7 @@ def test_extra_context_overrides_defaults(tmp_path: Path) -> None:
     die = write_die(
         tmp_path / "die",
         "name: hello\nproject_name: demo\n",
-        {"README.md": "{{ diecutter.project_name }}\n"},
+        {"README.md": "{{ die.project_name }}\n"},
     )
     dest = tmp_path / "out"
     generate(

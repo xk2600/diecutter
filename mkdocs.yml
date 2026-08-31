@@ -1,7 +1,18 @@
 site_name: diecutter
 site_description: Generate projects from YAML dies
 nav:
-  - Home: index.md
-  - Specification: SPEC.md
+  - Overview:
+      - index.md
+      - Installation: overview/installation.md
+      - Simple Walk Through: overview/walkthrough.md
+  - Common Use-cases: use-cases.md
+  - Examples: examples.md
+  - Reference:
+      - CLI: reference/cli.md
+      - die.yml: reference/die-yml.md
+      - die object: reference/die-object.md
+      - Jinja filters: reference/filters.md
+      - Hooks API: reference/hooks.md
+      - Specification: SPEC.md
 theme:
   name: material

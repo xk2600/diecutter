@@ -13,6 +13,7 @@ from typing import Any
 
 from jinja2 import Environment
 
+from diecutter.environment import JINJA_OBJECT
 from diecutter.exceptions import FailedHookError
 from diecutter.utils import rmtree, work_in
 
@@ -98,7 +99,7 @@ def run_input_hook(
         raise FailedHookError(f"hook path escapes die root: {hook_rel}")
     if not script.is_file():
         raise FailedHookError(f"input hook not found: {hook_rel}")
-    env = {f"DIECUTTER_{key.upper()}": "" if val is None else str(val) for key, val in (context.get("diecutter") or {}).items()}
+    env = {f"DIECUTTER_{key.upper()}": "" if val is None else str(val) for key, val in (context.get(JINJA_OBJECT) or {}).items()}
     env["DIECUTTER_INPUT"] = "" if value is None else str(value)
     result = subprocess.run(
         [sys.executable, str(script)] if script.suffix == ".py" else [str(script)],

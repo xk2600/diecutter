@@ -9,14 +9,16 @@ from jinja2 import BaseLoader, ChoiceLoader, Environment, FileSystemLoader, Stri
 from diecutter.extensions import DEFAULT_EXTENSIONS
 from diecutter.exceptions import InvalidDieSpec
 
+JINJA_OBJECT = "die"
+
 
 def create_environment(
     context: dict[str, Any],
     searchpath: list[str] | None = None,
 ) -> Environment:
-    die = context.get("diecutter") or {}
-    env_vars = dict(die.get("jinja2_env_vars") or {})
-    extra_ext = list(die.get("extensions") or [])
+    ns = context.get(JINJA_OBJECT) or {}
+    env_vars = dict(ns.get("jinja2_env_vars") or {})
+    extra_ext = list(ns.get("extensions") or [])
     extensions = DEFAULT_EXTENSIONS + extra_ext
     loader: BaseLoader | None = None
     if searchpath:

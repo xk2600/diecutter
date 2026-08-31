@@ -13,7 +13,7 @@ name: pre
 from_pre: pre-value
 project: default
 """,
-        {"pre.txt": "{{ diecutter.from_pre }}\n", "overlap.txt": "pre\n"},
+        {"pre.txt": "{{ die.from_pre }}\n", "overlap.txt": "pre\n"},
     )
     post = write_die(
         tmp_path / "post",
@@ -22,7 +22,7 @@ name: post
 from_post: post-value
 project: from-post
 """,
-        {"post.txt": "{{ diecutter.from_post }}\n", "overlap.txt": "post\n"},
+        {"post.txt": "{{ die.from_post }}\n", "overlap.txt": "post\n"},
     )
     active = write_die(
         tmp_path / "active",
@@ -35,7 +35,7 @@ post_imports:
 project: from-active
 from_active: mid
 """,
-        {"mid.txt": "{{ diecutter.from_active }}\n", "overlap.txt": "active\n"},
+        {"mid.txt": "{{ die.from_active }}\n", "overlap.txt": "active\n"},
     )
     dest = tmp_path / "out"
     generate(str(active), output_dir=dest, no_input=True, init_git=False)
