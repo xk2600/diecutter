@@ -22,7 +22,7 @@ templates:
     title: B
     when: "true"
 """,
-        {"parent.txt": "{{ diecutter.shared }}\n"},
+        {"parent.txt": "{{ die.shared }}\n"},
     )
     write_die(
         parent / "child_a",
@@ -30,7 +30,7 @@ templates:
 name: child_a
 only_a: aaa
 """,
-        {"a.txt": "{{ diecutter.shared }}-{{ diecutter.only_a }}\n"},
+        {"a.txt": "{{ die.shared }}-{{ die.only_a }}\n"},
     )
     write_die(
         parent / "child_b",
@@ -38,7 +38,7 @@ only_a: aaa
 name: child_b
 only_b: bbb
 """,
-        {"b.txt": "{{ diecutter.shared }}-{{ diecutter.only_b }}\n"},
+        {"b.txt": "{{ die.shared }}-{{ die.only_b }}\n"},
     )
     dest = tmp_path / "out"
     generate(str(parent), output_dir=dest, no_input=True, init_git=False)

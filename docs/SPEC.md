@@ -2,7 +2,7 @@
 
 Diecutter generates project trees from template repositories called **dies**.
 It is a new tool. It does not implement, wrap, or remain compatible with
-Cookiecutter. Configuration is YAML. The Jinja namespace is `diecutter`.
+Cookiecutter. Configuration is YAML. The Jinja namespace is `die`.
 Generated files expand from a static `skel` directory into the output
 directory.
 
@@ -17,7 +17,7 @@ the git replay update workflow.
 | **skel** | Directory whose contents are rendered into the output directory |
 | **layer** | One source die applied onto a target repository, tracked in git |
 | **import** | A die whose `die.yml` (vars, templates, skel) is composed into another die |
-| **input** | A prompted or defaulted variable stored under the `diecutter` Jinja namespace |
+| **input** | A prompted or defaulted variable stored under the `die` Jinja namespace |
 
 ## Die layout
 
@@ -29,7 +29,7 @@ my-die/
   templates/           # optional Jinja partials ({% include %} / {% extends %})
 ```
 
-There is no templated project-root directory (no `{{ diecutter.project_slug }}/`).
+There is no templated project-root directory (no `{{ die.project_slug }}/`).
 Callers that want a named folder pass `--output-dir <parent>/<name>`.
 
 ### Skel root resolution
@@ -76,7 +76,7 @@ Any other root key is a **short-form input**.
 
 ```yaml
 project_name: example-cli
-pkg_name: "{{ diecutter.project_name | replace('-', '_') }}"
+pkg_name: "{{ die.project_name | replace('-', '_') }}"
 include_docs: true
 license:
   - MIT
@@ -108,12 +108,12 @@ inputs:
   include_docs:
     type: bool
     default: true
-    when: "{{ diecutter.kind != 'lib' }}"
+    when: "{{ die.kind != 'lib' }}"
   framework:
     type: choice
     depends_on: [language]
     choices_from:
-      jinja: "{{ ['flask', 'fastapi'] if diecutter.language == 'python' else ['express'] }}"
+      jinja: "{{ ['flask', 'fastapi'] if die.language == 'python' else ['express'] }}"
 ```
 
 Structured keys: `type`, `default`, `prompt`, `validate`, `hook`, `choices`,
@@ -162,7 +162,7 @@ templates:
   lib:
     uri: git@gitlab.example/lib-die.git
     title: Library
-    when: "{{ diecutter.kind == 'lib' }}"
+    when: "{{ die.kind == 'lib' }}"
 ```
 
 Each entry has `path` **or** `uri` (not both), plus optional `title`,
@@ -237,7 +237,7 @@ partials).
 ### `renderif`
 
 ```jinja
-{{ "README.md" | renderif(diecutter.include_docs) }}
+{{ "README.md" | renderif(die.include_docs) }}
 ```
 
 If the condition is false:
@@ -254,7 +254,7 @@ prompted and is omitted from the context.
 Templates see:
 
 ```jinja
-{{ diecutter.project_name }}
+{{ die.project_name }}
 ```
 
 Reserved / injected keys (not prompted):
@@ -448,8 +448,8 @@ children:
     children: []
 logic:
   renderif:
-    - path: "{{ 'docs' | renderif(diecutter.include_docs) }}"
-      condition: "diecutter.include_docs"
+      - path: "{{ 'docs' | renderif(die.include_docs) }}"
+      condition: "die.include_docs"
 ```
 
 Agents use this to know which inputs to collect before `diecutter --no-input`

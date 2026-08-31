@@ -16,10 +16,10 @@ inputs:
     type: choice
     depends_on: [language]
     choices_from:
-      jinja: "{{ ['flask', 'fastapi'] if diecutter.language == 'python' else ['express'] }}"
+      jinja: "{{ ['flask', 'fastapi'] if die.language == 'python' else ['express'] }}"
     default: flask
 """,
-        {"fw.txt": "{{ diecutter.framework }}\n"},
+        {"fw.txt": "{{ die.framework }}\n"},
     )
     dest = tmp_path / "out"
     generate(str(die), output_dir=dest, no_input=True, init_git=False)

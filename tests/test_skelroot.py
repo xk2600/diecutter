@@ -12,7 +12,7 @@ def test_skelroot_env(tmp_path: Path, monkeypatch) -> None:
     (die / "die.yml").write_text("name: envdie\nlabel: ok\n", encoding="utf-8")
     alt = die / "alt-skel"
     alt.mkdir()
-    (alt / "from_env.txt").write_text("{{ diecutter.label }}\n", encoding="utf-8")
+    (alt / "from_env.txt").write_text("{{ die.label }}\n", encoding="utf-8")
     monkeypatch.setenv("SKELROOT", "alt-skel")
     dest = tmp_path / "out"
     generate(str(die), output_dir=dest, no_input=True, init_git=False)
@@ -26,7 +26,7 @@ def test_skelroot_in_die_yml(tmp_path: Path) -> None:
     (die / "die.yml").write_text("name: custom\nskelroot: body\nlabel: z\n", encoding="utf-8")
     body = die / "body"
     body.mkdir()
-    (body / "z.txt").write_text("{{ diecutter.label }}\n", encoding="utf-8")
+    (body / "z.txt").write_text("{{ die.label }}\n", encoding="utf-8")
     dest = tmp_path / "out"
     generate(str(die), output_dir=dest, no_input=True, init_git=False)
     assert (dest / "z.txt").read_text() == "z\n"

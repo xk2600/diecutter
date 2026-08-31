@@ -8,6 +8,7 @@ import yaml
 from jinja2 import Environment
 from rich.prompt import Confirm, IntPrompt, Prompt
 
+from diecutter.environment import JINJA_OBJECT
 from diecutter.exceptions import CycleError, ValidationError
 from diecutter.spec import InputDef
 from diecutter.validate import eval_when, finalize_value
@@ -146,13 +147,13 @@ def prompt_for_inputs(
     no_input: bool,
     repo_dir: Any,
 ) -> dict[str, Any]:
-    collected: dict[str, Any] = dict(context.get("diecutter") or {})
+    collected: dict[str, Any] = dict(context.get(JINJA_OBJECT) or {})
     for defn in topo_sort(inputs):
         if defn.name.startswith("_") and not defn.name.startswith("__"):
             collected[defn.name] = defn.default
-            context["diecutter"] = collected
+            context[JINJA_OBJECT] = collected
             continue
-        context["diecutter"] = collected
+        context[JINJA_OBJECT] = collected
         if defn.when and not eval_when(defn.when, env, context):
             continue
         default = _render_default(env, defn.default, context)
@@ -177,5 +178,5 @@ def prompt_for_inputs(
                 # re-prompt
                 continue
         collected[defn.name] = value
-        context["diecutter"] = collected
+        context[JINJA_OBJECT] = collected
     return collected

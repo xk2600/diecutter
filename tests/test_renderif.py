@@ -13,7 +13,7 @@ name: cond
 include_docs: false
 """,
         {
-            "{{ 'README.md' | renderif(diecutter.include_docs) }}": "docs\n",
+            "{{ 'README.md' | renderif(die.include_docs) }}": "docs\n",
             "keep.txt": "kept\n",
         },
     )
@@ -30,7 +30,7 @@ def test_renderif_keeps_file_when_true(tmp_path: Path) -> None:
 name: cond
 include_docs: true
 """,
-        {"{{ 'README.md' | renderif(diecutter.include_docs) }}": "docs\n"},
+        {"{{ 'README.md' | renderif(die.include_docs) }}": "docs\n"},
     )
     dest = tmp_path / "out"
     generate(str(die), output_dir=dest, no_input=True, init_git=False)

@@ -13,7 +13,7 @@ def test_cli_describe(tmp_path: Path) -> None:
     die = write_die(
         tmp_path / "die",
         "name: cli\nproject_name: demo\n",
-        {"README.md": "{{ diecutter.project_name }}\n"},
+        {"README.md": "{{ die.project_name }}\n"},
     )
     result = runner.invoke(app, ["describe", str(die)])
     assert result.exit_code == 0, result.output
@@ -25,7 +25,7 @@ def test_cli_create_no_git(tmp_path: Path) -> None:
     die = write_die(
         tmp_path / "die",
         "name: cli\nproject_name: demo\n",
-        {"README.md": "{{ diecutter.project_name }}\n"},
+        {"README.md": "{{ die.project_name }}\n"},
     )
     dest = tmp_path / "out"
     result = runner.invoke(

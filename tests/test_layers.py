@@ -10,7 +10,7 @@ def test_create_makes_diecutter_branches(tmp_path: Path) -> None:
     die = write_die(
         tmp_path / "die",
         "name: base\nproject_name: demo\n",
-        {"README.md": "{{ diecutter.project_name }}\n"},
+        {"README.md": "{{ die.project_name }}\n"},
     )
     dest = tmp_path / "out"
     generate(str(die), output_dir=dest, no_input=True, init_git=True)
@@ -25,12 +25,12 @@ def test_apply_adds_second_layer(tmp_path: Path) -> None:
     base = write_die(
         tmp_path / "base",
         "name: base\nproject_name: demo\n",
-        {"README.md": "{{ diecutter.project_name }}\n"},
+        {"README.md": "{{ die.project_name }}\n"},
     )
     overlay = write_die(
         tmp_path / "overlay",
         "name: extra\nflag: on\n",
-        {"extra.txt": "{{ diecutter.flag }}\n"},
+        {"extra.txt": "{{ die.flag }}\n"},
     )
     dest = tmp_path / "out"
     generate(str(base), output_dir=dest, no_input=True, init_git=True)

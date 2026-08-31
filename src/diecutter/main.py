@@ -12,7 +12,7 @@ from rich.prompt import IntPrompt
 
 from diecutter.config import get_user_config
 from diecutter.describe import describe_spec
-from diecutter.environment import create_environment
+from diecutter.environment import JINJA_OBJECT, create_environment
 from diecutter.exceptions import InvalidDieSpec, InvalidModeError
 from diecutter.generate import generate_skel
 from diecutter.hooks import run_hook, run_pre_prompt
@@ -199,7 +199,7 @@ def _run_tree(
             "extensions": list(merged.extensions),
             "jinja2_env_vars": dict(merged.jinja2_env_vars),
         }
-        context = {"diecutter": {**(parent_values or {}), **meta}}
+        context = {JINJA_OBJECT: {**(parent_values or {}), **meta}}
         env = create_environment(context)
         extra_for_prompt = dict(extra)
         if stored_inputs:
@@ -214,9 +214,9 @@ def _run_tree(
             no_input=no_input or bool(stored_inputs),
             repo_dir=spec.source_dir,
         )
-        # re-apply parent after prompt so children cannot be overwritten by local names... 
+        # re-apply parent after prompt so children cannot be overwritten by local names...
         # local names win for the same die; parent already in starting context
-        context["diecutter"] = {**(parent_values or {}), **values, **meta}
+        context[JINJA_OBJECT] = {**(parent_values or {}), **values, **meta}
 
         if accept_hooks:
             run_hook(spec.source_dir, "pre_gen_project", output_dir, env, context)
@@ -251,7 +251,7 @@ def _run_tree(
                 overwrite,
                 skip_if_exists,
                 accept_hooks,
-                parent_values={k: v for k, v in context["diecutter"].items() if not str(k).startswith("_")},
+                parent_values={k: v for k, v in context[JINJA_OBJECT].items() if not str(k).startswith("_")},
                 stored_inputs=child_stored if isinstance(child_stored, dict) else None,
             )
             child_tree[child.name] = child_values
