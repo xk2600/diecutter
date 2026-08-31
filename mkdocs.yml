@@ -1,0 +1,7 @@
+site_name: diecutter
+site_description: Generate projects from YAML dies
+nav:
+  - Home: index.md
+  - Specification: SPEC.md
+theme:
+  name: material
